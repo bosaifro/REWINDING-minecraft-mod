@@ -1,0 +1,63 @@
+# Gradle
+
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+
+.idea/
+.vscode/
+*.launch
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+*.factorypath
+.settings/
+bin/
+
+# Fabric run data
+
+run/
+
+# Local tool state
+
+.serena/
+.github/modernize/
+
+# Local environment
+
+.env
+.env.*
+!.env.example
+
+# Logs and diagnostics
+
+*.log
+*.log.gz
+hs_err_pid*
+hs_err_*.log
+replay_pid*
+replay_*.log
+*.hprof
+*.jfr
+
+# Temporary files and archives
+
+*.tmp
+*.bak
+*.swp
+*~
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+
+# OS metadata
+
+.DS_Store
+Thumbs.db
