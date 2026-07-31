@@ -29,7 +29,13 @@ public final class SnapshotManifest {
         public float health;
         public int food;
         public String inventorySnbt;
+        public String equipmentSnbt;
         public String effectsSnbt;
+        public Integer experienceLevel;
+        public Integer totalExperience;
+        public Float experienceProgress;
+        public String gameMode;
+        public Integer selectedSlot;
     }
 
     public static final class ChunkEntry {

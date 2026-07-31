@@ -65,8 +65,7 @@ public final class PlayerVitalsTracker {
             return;
         }
 
-        SnapshotManifest.PlayerState frozen = LATEST.get(player.getUUID());
-        if (frozen == null) frozen = PlayerStateCodec.capture(player);
+        SnapshotManifest.PlayerState frozen = PlayerStateCodec.capture(player);
 
         try {
             state.snapshots().saveRegion(player.level(), player.getGameProfile().name(), "pre_death",

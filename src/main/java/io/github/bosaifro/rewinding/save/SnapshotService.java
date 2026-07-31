@@ -173,7 +173,14 @@ public final class SnapshotService {
             liveChunks.add(level.getChunk(entry.x, entry.z));
         }
 
-        save(level, null, "auto_before_restore", target.scope, target.regionBounds, liveChunks, null);
+        SnapshotManifest.PlayerState beforePlayerState = null;
+        if (target.playerState != null && target.playerState.uuid != null) {
+            ServerPlayer owner = findOnlinePlayer(server, target.playerState.uuid);
+            if (owner != null) {
+                beforePlayerState = PlayerStateCodec.capture(owner);
+            }
+        }
+        save(level, null, "auto_before_restore", target.scope, target.regionBounds, liveChunks, beforePlayerState);
 
         LongArrayList posList = new LongArrayList();
         IntArrayList beforeList = new IntArrayList();
@@ -199,6 +206,14 @@ public final class SnapshotService {
 
         return scheduler.startRestore(dimensionKey, posList.toLongArray(), beforeList.toIntArray(),
                 afterList.toIntArray(), tickArr, posList.size(), actor.getUUID(), blockEntityRestores, target.playerState);
+    }
+
+    private static ServerPlayer findOnlinePlayer(MinecraftServer server, String uuid) {
+        try {
+            return server.getPlayerList().getPlayer(UUID.fromString(uuid));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     private static BlockState decodedStateAt(ChunkSnapshotCodec.DecodedChunk decoded, BlockPos pos) {

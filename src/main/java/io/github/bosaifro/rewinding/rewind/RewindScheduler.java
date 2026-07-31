@@ -120,8 +120,13 @@ public final class RewindScheduler {
         }
 
         if (job.isDone()) {
-            finish(server, level, job);
-            activeJob = null;
+            state.log().beginReplay();
+            try {
+                finish(server, level, job);
+                activeJob = null;
+            } finally {
+                state.log().endReplay();
+            }
         } else if (job.elapsedTicks % RewindingConstants.PROGRESS_REPORT_INTERVAL_TICKS == 0) {
             ServerPlayer initiator = findPlayer(server, job.initiatorUuid);
             if (initiator != null) {
